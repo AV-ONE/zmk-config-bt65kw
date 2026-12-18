@@ -13,19 +13,6 @@
   zmk,physical-layout = &layout_65_ansi;
   };
 
-  behaviors {
-    bl_encoder: bl_encoder {
-        compatible = "zmk,behavior-sensor-rotate";
-        #sensor-binding-cells = <0>;
-        bindings = <&bl BL_INC>, <&bl BL_DEC>;
-    };
-    rgb_encoder: rgb_encoder {
-      compatible = "zmk,behavior-sensor-rotate";
-      #sensor-binding-cells = <0>;
-      bindings = <&rgb_ug RGB_BRI>, <&rgb_ug RGB_BRD>;
-    };
-  };
-
   keymap {
     compatible = "zmk,keymap";
     default_layer {
@@ -75,7 +62,7 @@
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans           &trans    &rgb_ug RGB_TOG
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans                  &trans    &rgb_ug RGB_HUI
         &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans               &trans    &rgb_ug RGB_BRI   &rgb_ug RGB_HUD
-        &trans &trans &trans               &trans                             &trans &trans &trans &rgb_ug RGB_SAD    &rgb_ug RGB_BRD   &rgb_ug RGB_SAI
+        &rgb_ug RGB_EFF &rgb_ug RGB_SPD &rgb_ug RGB_SPI               &trans                             &trans &trans &trans &rgb_ug RGB_SAD    &rgb_ug RGB_BRD   &rgb_ug RGB_SAI
       >;
       sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
     };
