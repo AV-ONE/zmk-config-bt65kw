@@ -6,6 +6,7 @@
 
 #define DEFAULT 0
 #define RAISE 1
+#define ADJUST 2
 
 / {
   chosen {
@@ -60,6 +61,23 @@
         &trans &trans &trans               &trans                             &mo ADJUST &trans &trans &kp HOME    &trans    &kp END
       >;
       sensor-bindings = <&bl_encoder>;
+    };
+    adjust_layer {
+        // --------------------------------------------------------------------------------------------------
+        // | BT_CLR | BT 0  |  BT 1  | BT 2  | BT 3  | BT 4  | BT 5  | F7  | F8  | F9  | F10 | BT_PRV | BT_NXT | BT_CLR_ALL  | None  |
+        // | TAB  |  Q  |  W  |  E  |  R  |  T  |  Y  |  U  |  I  |  O  |  P  | [   |  ]  |  GRAVE   | RGB_TOG |
+        // | CAPS  |  A  |  S  |  D  |  F  |  G  |  H  |  J  |  K  |  L  |  ;  |  '  |     BOOT      | RGB_HUI |
+        // |  SHIFT   |  Z  |  X  |  C  |  V  |  B  |  N  |  M  |  ,  |  .  |  /  |    ADJUST  | UP  | RGB_HUD |
+        // |  CTL  |  WIN  |  ALT  |            SPACE               | GLB |     | CTRL | HOME | DOWN | END |
+        // --------------------------------------------------------------------------------------------------
+      bindings = <
+        &bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &trans &trans &trans &trans &trans &bt BT_PRV &bt BT_NXT &bt BT_CLR_ALL  &bl BL_TOG
+        &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans           &trans    &rgb_ug RGB_TOG
+        &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans                  &trans    &rgb_ug RGB_HUI
+        &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans &trans               &trans    &rgb_ug RGB_BRI   &rgb_ug RGB_HUD
+        &trans &trans &trans               &trans                             &trans &trans &trans &bl BL_DEC    &rgb_ug RGB_BRD   &bl BL_INC
+      >;
+      sensor-bindings = <&rgb_encoder>;
     };
   };
 };
