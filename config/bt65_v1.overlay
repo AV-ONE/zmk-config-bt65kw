@@ -1,0 +1,9 @@
+&encoder_0 {
+    status = "okay";
+};
+
+/ {
+    keymap {
+        sensors = <&encoder_0>;
+    };
+};
